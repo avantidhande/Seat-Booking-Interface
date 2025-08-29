@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-image: url('https://images.unsplash.com/photo-1485095329183-d0797cdc5676?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    margin: 0;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+.container {
+    background-color: rgba(45, 55, 72, 0.9);
+    padding: 2rem;
+    border-radius: 1rem;
+    max-width: 90vw;
+    width: 100%;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2), 0 4px 6px -2px rgba(0,0,0,0.1);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #6366f1;
+    margin: 0;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.input-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.input-item label {
+    color: #9ca3af;
+}
+.input-item input {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: #4a5568;
+    border: 1px solid #4a5568;
+    outline: none;
+    color: #e2e8f0;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-item input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+}
+
+.generate-btn {
+    background-color: #4f46e5;
+    color: white;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s, transform 0.2s;
+    animation: pulse 2s infinite;
+}
+.generate-btn:hover {
+    background-color: #4338ca;
+    transform: scale(1.05);
+}
+
+.seat-grid {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.seat {
+    width: 30px;
+    height: 30px;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.seat:hover:not(.seat-blocked) {
+    transform: scale(1.1);
+}
+
+.seat-available {
+    background-color: #55ee55;
+}
+.seat-available:hover {
+    background-color: #72ff72;
+}
+.seat-booked {
+    background-color: #6a6a6a;
+}
+.seat-booked:hover {
+    background-color: #8c8c8c;
+}
+.seat-blocked {
+    background-color: #ff5555;
+    cursor: not-allowed;
+    animation: shake 0.3s both;
+}
+
+.booked-count-display {
+    margin-top: 2rem;
+    text-align: center;
+}
+.booked-count-display p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #d1d5db;
+}
+
+#message-box {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #e2e8f0;
+    color: #2d3748;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: none;
+    z-index: 1000;
+}
+
+/* Responsive screen */
+@media (min-width: 640px) {
+    .seat {
+        width: 40px;
+        height: 40px;
+    }
+    .input-group {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+    .input-item {
+        flex: 1;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
